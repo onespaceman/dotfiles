@@ -1,6 +1,6 @@
 {
   virtualisation.oci-containers.containers.silverbullet = {
-    image = "ghcr.io/silverbulletmd/silverbullet:v2";
+    image = "ghcr.io/silverbulletmd/silverbullet:edge";
     hostname = "silverbullet";
     autoStart = true;
     autoRemoveOnStop = false;

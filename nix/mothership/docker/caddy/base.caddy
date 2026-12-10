@@ -30,8 +30,11 @@
 		SecRule REQUEST_HEADERS:Host "@beginsWith jf." "id:10004,phase:1,pass,nolog,\
 			ctl:ruleRemoveById=930130"
 		SecRule REQUEST_HEADERS:Host "@beginsWith note." "id:10005,phase:1,pass,nolog,\
-			ctl:ruleRemoveById=920440,\
-			ctl:ruleRemoveById=930130"
+			ctl:ruleRemoveByTag=attack-protocol,\
+			ctl:ruleRemoveByTag=attack-xss,\
+			ctl:ruleRemoveByTag=attack-injection-php,\
+			ctl:ruleRemoveByTag=attack-rce,\
+			ctl:ruleRemoveByTag=attack-sqli"
 		SecRule REQUEST_HEADERS:Host "@beginsWith s." "id:10006,phase:1,pass,nolog,\
 			ctl:ruleRemoveById=920420,\
 			ctl:ruleRemoveByTag=application-multi;ARGS;q"
@@ -41,6 +44,7 @@
 			ctl:ruleRemoveById=941390,\
 			ctl:ruleRemoveById=932340,\
 			ctl:ruleRemoveById=920420,\
+			ctl:ruleRemoveById=932380,\
 			ctl:ruleRemoveById=932125"
 		Include @coraza.conf-recommended
 		Include @crs-setup.conf.example

@@ -12,12 +12,7 @@
       "preCompare": [
         {
           "type": "musicbrainz",
-          "name": "mb",
-          "onSuccess": "stop",
-          "onFailure": "continue"
-        },
-        {
-          "type": "native"
+          "name": "mb"
         }
       ]
     }
@@ -105,7 +100,7 @@
         ]
       },
       "defaults": {
-        "score": 95,
+        "score": 90,
         "searchArtistMethod": "native",
         "searchOrder": [
           "isrc",
