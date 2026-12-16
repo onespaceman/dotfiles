@@ -12,6 +12,9 @@
     ./ups
   ];
 
+  # home manager
+  home-manager.users.spaceman.imports = [./home.nix];
+
   # Boot
   boot = {
     loader = {

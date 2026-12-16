@@ -43,12 +43,15 @@
         theme = "puccin";
         editor = {
           bufferline = "multiple";
+          color-modes = true;
+          completion-replace = true;
           cursor-shape = {
             insert = "bar";
             normal = "block";
             select = "underline";
           };
           default-yank-register = "+";
+          file-picker.hidden = false;
           indent-guides.render = true;
           line-number = "relative";
           # lsp settings

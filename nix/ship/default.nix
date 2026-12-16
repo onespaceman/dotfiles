@@ -4,6 +4,8 @@
     ./plasma
   ];
 
+  home-manager.users.spaceman.imports = [./home.nix];
+
   nixpkgs.config.allowUnfree = true;
   networking.hostName = "ship";
 
@@ -116,7 +118,7 @@
       {
         privateBuildPlan = {
           family = "Iosevka Term";
-          spacing = "term";
+          spacing = "fixed";
           serifs = "sans";
           noLigation = true;
         };

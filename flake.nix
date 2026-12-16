@@ -18,7 +18,7 @@
     };
   };
 
-  outputs = inputs @ {
+  outputs = {
     self,
     nixpkgs,
     nixos-wsl,
@@ -26,57 +26,43 @@
     home-manager,
     plasma-manager,
     ...
-  }: {
+  }: let
+    commonModules = [
+      agenix.nixosModules.default
+      home-manager.nixosModules.home-manager
+      {home-manager.sharedModules = [agenix.homeManagerModules.default];}
+      ./nix
+    ];
+  in {
     nixosConfigurations = {
       mothership = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = [
-          agenix.nixosModules.default
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              sharedModules = [agenix.homeManagerModules.default];
-              users.spaceman.imports = [./nix/mothership/home.nix];
-            };
-          }
-          ./nix
-          ./nix/mothership
-        ];
+        modules = commonModules ++ [./nix/mothership];
       };
       ship = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = [
-          agenix.nixosModules.default
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              sharedModules = [
-                agenix.homeManagerModules.default
-                plasma-manager.homeModules.plasma-manager
-              ];
-              users.spaceman.imports = [./nix/ship/home.nix];
-            };
-          }
-          ./nix
-          ./nix/ship
-        ];
+        modules =
+          commonModules
+          ++ [
+            {home-manager.sharedModules = [plasma-manager.homeModules.plasma-manager];}
+            ./nix/ship
+          ];
       };
       wsl = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = [
-          agenix.nixosModules.default
-          home-manager.nixosModules.home-manager
-          nixos-wsl.nixosModules.default
-          ./nix
-          {
-            wsl = {
-              enable = true;
-              defaultUser = "spaceman";
-              wslConf.interop.appendWindowsPath = false;
-            };
-            networking.hostName = "wsl";
-          }
-        ];
+        modules =
+          commonModules
+          ++ [
+            nixos-wsl.nixosModules.home-manager
+            {
+              wsl = {
+                enable = true;
+                defaultUser = "spaceman";
+                wslConf.interop.appendWindowsPath = false;
+              };
+              networking.hostName = "wsl";
+            }
+          ];
       };
     };
   };
